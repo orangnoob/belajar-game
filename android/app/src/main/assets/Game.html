@@ -13957,12 +13957,11 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
       @media (max-width: 767px) {
         html { scroll-padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
         body { overflow-x: hidden; }
-        #root > div > div.lg\\:ml-\\[230px\\] { margin-left: 0 !important; }
         #root main { padding: 18px 16px calc(112px + env(safe-area-inset-bottom)) !important; }
         #root header { min-height: 62px !important; padding-left: 16px !important; padding-right: 16px !important; }
         #root main section { border-radius: 16px !important; }
-        #root main section.bg-\\[\\#1c231a\\] { min-height: 260px !important; }
-        #root main section.bg-\\[\\#1c231a\\] > div.relative { padding: 26px 20px !important; }
+        #root main > section:first-child { min-height: 260px !important; }
+        #root main > section:first-child > div.relative { padding: 26px 20px !important; }
         #root main h1 { font-size: clamp(2.25rem, 10vw, 3.15rem) !important; }
         #root main .grid { min-width: 0; }
         #root main button, #root main a { touch-action: manipulation; }
@@ -14064,8 +14063,8 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
           const active = root.querySelector('aside nav button[aria-current="page"]');
           const current = active && ["home","paths","tests","progress"][Array.from(active.parentElement.children).indexOf(active)];
           document.querySelectorAll("#devquest-bottom-nav button").forEach(button => {
-            if (button.dataset.view === current) button.setAttribute("aria-current","page");
-            else button.removeAttribute("aria-current");
+            if (button.dataset.view === current) { if (button.getAttribute("aria-current") !== "page") button.setAttribute("aria-current","page"); }
+            else if (button.hasAttribute("aria-current")) button.removeAttribute("aria-current");
           });
         }
         const observer = new MutationObserver(install);
