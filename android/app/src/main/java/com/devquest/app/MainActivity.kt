@@ -11,8 +11,9 @@ import android.content.Intent
 import android.net.Uri
 import android.graphics.Color
 import android.view.ViewGroup
-import android.view.Window
-import android.os.Build
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 
 class MainActivity : Activity() {
     private lateinit var webView: WebView
@@ -21,6 +22,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         window.statusBarColor = Color.rgb(248, 248, 242)
         window.navigationBarColor = Color.rgb(248, 248, 242)
         window.decorView.systemUiVisibility = android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or
@@ -63,6 +65,11 @@ class MainActivity : Activity() {
             webChromeClient = WebChromeClient()
         }
 
+        ViewCompat.setOnApplyWindowInsetsListener(webView) { view, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
         setContentView(webView)
         if (savedInstanceState == null) {
             webView.loadUrl("file:///android_asset/Game.html")
