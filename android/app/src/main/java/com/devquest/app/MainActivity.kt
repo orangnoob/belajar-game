@@ -79,9 +79,9 @@ class MainActivity : Activity() {
     @Suppress("DEPRECATION")
     override fun onBackPressed() {
         webView.evaluateJavascript(
-            "document.querySelector('dialog[open]')?.dispatchEvent(new Event('cancel', {cancelable:true}))"
+            "(() => { const dialog = document.querySelector('dialog[open]'); if (dialog) { dialog.dispatchEvent(new Event('cancel', {cancelable:true})); return true; } return false; })()"
         ) { result ->
-            if (result == "false" || result == "null") finish()
+            if (result != "true") finish()
         }
     }
 
