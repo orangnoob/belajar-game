@@ -13952,10 +13952,127 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 /*$vite$:1*/
 </style>
       <link rel="icon" href="data:image/png;base64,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" />
-  </head>
+  
+    <style id="devquest-mobile-native-ui">
+      @media (max-width: 767px) {
+        html { scroll-padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+        body { overflow-x: hidden; }
+        #root > div > div.lg\\:ml-\\[230px\\] { margin-left: 0 !important; }
+        #root main { padding: 18px 16px calc(112px + env(safe-area-inset-bottom)) !important; }
+        #root header { min-height: 62px !important; padding-left: 16px !important; padding-right: 16px !important; }
+        #root main section { border-radius: 16px !important; }
+        #root main section.bg-\\[\\#1c231a\\] { min-height: 260px !important; }
+        #root main section.bg-\\[\\#1c231a\\] > div.relative { padding: 26px 20px !important; }
+        #root main h1 { font-size: clamp(2.25rem, 10vw, 3.15rem) !important; }
+        #root main .grid { min-width: 0; }
+        #root main button, #root main a { touch-action: manipulation; }
+        #root main dialog { max-height: calc(100dvh - 24px) !important; }
+        #mobile-nav {
+          position: fixed !important; inset: auto 12px calc(82px + env(safe-area-inset-bottom)) !important;
+          z-index: 80 !important; display: grid !important; gap: 6px !important;
+          padding: 12px !important; border: 1px solid #dce2d1 !important; border-radius: 20px !important;
+          background: #fbfcf6 !important; box-shadow: 0 18px 55px rgba(25,35,18,.2) !important;
+          max-height: min(55dvh, 420px); overflow: auto;
+        }
+        body:has(#mobile-nav)::after {
+          content: ""; position: fixed; inset: 0; z-index: 70;
+          background: rgba(20,27,17,.28); backdrop-filter: blur(2px);
+        }
+        #mobile-nav button { min-height: 52px !important; border-radius: 13px !important; padding: 0 15px !important; }
+        #devquest-bottom-nav {
+          position: fixed; z-index: 60; left: 10px; right: 10px;
+          bottom: max(9px, env(safe-area-inset-bottom)); min-height: 64px;
+          display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); align-items: center;
+          padding: 5px; border: 1px solid rgba(215,222,202,.95); border-radius: 20px;
+          background: rgba(250,251,245,.96); box-shadow: 0 8px 30px rgba(25,35,18,.13);
+          backdrop-filter: blur(16px);
+        }
+        #devquest-bottom-nav button {
+          display: flex; min-width: 0; min-height: 52px; flex-direction: column;
+          align-items: center; justify-content: center; gap: 3px; border: 0; border-radius: 14px;
+          background: transparent; color: #747b69; font: 600 10px/1.1 system-ui,sans-serif;
+          touch-action: manipulation;
+        }
+        #devquest-bottom-nav button[aria-current="page"] { color: #33491b; background: #e8f0d8; }
+        #devquest-bottom-nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        #devquest-fab {
+          position: fixed; z-index: 61; right: 20px; bottom: calc(88px + env(safe-area-inset-bottom));
+          display: inline-flex; align-items: center; gap: 9px; min-height: 52px; padding: 0 17px;
+          border: 0; border-radius: 999px; background: #caff69; color: #1d2812;
+          box-shadow: 0 8px 24px rgba(35,49,17,.24); font: 750 13px system-ui,sans-serif;
+          touch-action: manipulation;
+        }
+        #devquest-fab svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; }
+        body:has(#mobile-nav) #devquest-fab { visibility: hidden; }
+      }
+      @media (min-width: 768px) { #devquest-bottom-nav, #devquest-fab { display: none !important; } }
+    </style>
+</head>
   <body>
     <!-- figma:body-start -->
     <div id="root"></div>
     <!-- figma:body-end -->
-  </body>
+  
+    <script>
+      (() => {
+        const items = [
+          { id: "home", label: "Beranda", icon: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>' },
+          { id: "paths", label: "Jalur", icon: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20"/>' },
+          { id: "tests", label: "Tes", icon: '<path d="M8 4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3"/><path d="M9 3h6v4H9zM8 12h8M8 16h6"/>' },
+          { id: "progress", label: "Progres", icon: '<path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 5-6"/>' }
+        ];
+        function install() {
+          const root = document.getElementById("root");
+          const sideButtons = root && root.querySelectorAll("aside nav button");
+          if (!root || sideButtons.length !== 4) return;
+          if (!document.getElementById("devquest-bottom-nav")) {
+            const bar = document.createElement("nav");
+            bar.id = "devquest-bottom-nav";
+            bar.setAttribute("aria-label", "Navigasi utama");
+            items.forEach((item, index) => {
+              const button = document.createElement("button");
+              button.type = "button";
+              button.dataset.view = item.id;
+              button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + item.icon + '</svg><span>' + item.label + '</span>';
+              button.addEventListener("click", () => {
+                const target = root.querySelectorAll("aside nav button")[index];
+                target && target.click();
+                sync();
+              });
+              bar.appendChild(button);
+            });
+            document.body.appendChild(bar);
+          }
+          if (!document.getElementById("devquest-fab")) {
+            const fab = document.createElement("button");
+            fab.id = "devquest-fab";
+            fab.type = "button";
+            fab.setAttribute("aria-label", "Mulai belajar");
+            fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Mulai belajar</span>';
+            fab.addEventListener("click", () => {
+              const target = root.querySelectorAll("aside nav button")[1];
+              target && target.click();
+              sync();
+            });
+            document.body.appendChild(fab);
+          }
+          sync();
+        }
+        function sync() {
+          const root = document.getElementById("root");
+          if (!root) return;
+          const active = root.querySelector('aside nav button[aria-current="page"]');
+          const current = active && ["home","paths","tests","progress"][Array.from(active.parentElement.children).indexOf(active)];
+          document.querySelectorAll("#devquest-bottom-nav button").forEach(button => {
+            if (button.dataset.view === current) button.setAttribute("aria-current","page");
+            else button.removeAttribute("aria-current");
+          });
+        }
+        const observer = new MutationObserver(install);
+        observer.observe(document.getElementById("root") || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-current"] });
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", install, { once: true });
+        install();
+      })();
+    </script>
+</body>
 </html>
