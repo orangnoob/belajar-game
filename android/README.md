@@ -44,3 +44,7 @@ APK release: `app/build/outputs/apk/release/app-release.apk`.
 - Workflow memakai JDK 17, Gradle 8.9, dan pola artifact/release yang serupa dengan repository KeepLife.
 
 Build release saat ini menggunakan debug signing agar APK dapat diinstal untuk pengujian. Sebelum distribusi Play Store atau update produksi, ganti ke release keystore privat melalui GitHub Actions Secrets. Jangan commit keystore atau password ke repository.
+
+## Mobile UI
+
+Pada layar ponsel, aplikasi memakai navigasi bawah untuk Dashboard, Jalur Belajar, Assessment, dan Progres. Tombol aksi mengambang membuka Jalur Belajar, sedangkan tombol menu pada header membuka drawer sheet. Layout konten, hero, dialog, ruang sentuh, dan safe area bawah disesuaikan untuk layar kecil. Navigasi sidebar desktop tetap dipertahankan pada layar lebar.
